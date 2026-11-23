@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\VideoStream.Api\VideoStream.Api.csproj" />
+    <ProjectReference Include="..\VideoStream.Domain\VideoStream.Domain.csproj" />
   </ItemGroup>
 
 </Project>
