@@ -4,7 +4,8 @@ using VideoStream.Domain.Channels;
 namespace VideoStream.Tests.Domain.Channels;
 
 public class ChannelTests
-{private readonly Guid _workspaceId = Guid.NewGuid();
+{
+    private readonly Guid _workspaceId = Guid.NewGuid();
     private readonly Guid _createdByUserId = Guid.NewGuid();
 
     private readonly DateTimeOffset _createdAt =

@@ -1,4 +1,4 @@
-namespace VideoStream.Domain.Content;
+namespace VideoStream.Domain.Contents;
 
 public enum ContentType
 {

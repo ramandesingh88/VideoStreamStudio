@@ -1,8 +1,6 @@
+using VideoStream.Domain.Contents;
 
-using ContentEntity = VideoStream.Domain.Content.Content;
-using VideoStream.Domain.Content;
-
-namespace VideoStream.Tests.Domain.Content;
+namespace VideoStream.Tests.Domain.Contents;
 
 public class ContentTests
 {
@@ -32,7 +30,7 @@ public class ContentTests
     public void Create_WithEmptyWorkspaceId_ThrowsArgumentException()
     {
         Assert.Throws<ArgumentException>(() =>
-            ContentEntity.Create(
+            Content.Create(
                 Guid.Empty,
                 _createdByUserId,
                 "Product Video",
@@ -44,7 +42,7 @@ public class ContentTests
 
 
         Assert.Throws<ArgumentException>(() =>
-            ContentEntity.Create(
+            Content.Create(
                 Guid.Empty,
                 _createdByUserId,
                 "Product Video",
@@ -58,7 +56,7 @@ public class ContentTests
     public void Create_WithEmptyCreatorUserId_ThrowsArgumentException()
     {
         Assert.Throws<ArgumentException>(() =>
-            ContentEntity.Create(
+            Content.Create(
                 _workspaceId,
                 Guid.Empty,
                 "Product Video",
@@ -76,7 +74,7 @@ public class ContentTests
     public void Create_WithInvalidTitle_ThrowsArgumentException(string? title)
     {
         Assert.Throws<ArgumentException>(() =>
-            ContentEntity.Create(
+            Content.Create(
                 _workspaceId,
                 _createdByUserId,
                 title!,
@@ -92,7 +90,7 @@ public class ContentTests
         var title = new string('A', 201);
 
         Assert.Throws<ArgumentException>(() =>
-            ContentEntity.Create(
+            Content.Create(
                 _workspaceId,
                 _createdByUserId,
                 title,
@@ -105,7 +103,7 @@ public class ContentTests
     [Fact]
     public void Create_WithWhitespaceInTitle_TrimsTitle()
     {
-        var content = ContentEntity.Create(
+        var content = Content.Create(
             _workspaceId,
             _createdByUserId,
             "  Product Video  ",
@@ -120,7 +118,7 @@ public class ContentTests
     [Fact]
     public void Create_WithNullDescription_AllowsNullDescription()
     {
-        var content = ContentEntity.Create(
+        var content = Content.Create(
             _workspaceId,
             _createdByUserId,
             "Product Video",
@@ -135,7 +133,7 @@ public class ContentTests
     [Fact]
     public void Create_WithBlankDescription_NormalizesToEmptyString()
     {
-        var content = ContentEntity.Create(   
+        var content = Content.Create(   
             _workspaceId,
             _createdByUserId,
             "Product Video",
@@ -153,7 +151,7 @@ public class ContentTests
         var description = new string('A', 2001);
 
         Assert.Throws<ArgumentException>(() =>
-            ContentEntity.Create(
+            Content.Create(
                 _workspaceId,
                 _createdByUserId,
                 "Product Video",
@@ -167,7 +165,7 @@ public class ContentTests
     public void Create_WithInvalidSource_ThrowsArgumentException()
     {
         Assert.Throws<ArgumentException>(() =>
-            ContentEntity.Create(
+            Content.Create(
                 _workspaceId,
                 _createdByUserId,
                 "Product Video",
@@ -181,7 +179,7 @@ public class ContentTests
     public void Create_WithInvalidType_ThrowsArgumentException()
     {
         Assert.Throws<ArgumentException>(() =>
-            ContentEntity.Create(
+            Content.Create(
                 _workspaceId,
                 _createdByUserId,
                 "Product Video",
@@ -195,7 +193,7 @@ public class ContentTests
     public void Create_WithLiveStreamRecordingAndNonVideoType_ThrowsArgumentException()
     {
         Assert.Throws<ArgumentException>(() =>
-            ContentEntity.Create(
+            Content.Create(
                 _workspaceId,
                 _createdByUserId,
                 "Livestream Recording",
@@ -382,9 +380,9 @@ public class ContentTests
                 _createdAt.AddSeconds(-1)));
     }
 
-    private ContentEntity CreateContent()
+    private Content CreateContent()
     {
-        return ContentEntity.Create(
+        return Content.Create(
             _workspaceId,
             _createdByUserId,
             "Product Video",
@@ -394,7 +392,7 @@ public class ContentTests
             _createdAt);
     }
 
-    private ContentEntity CreateProcessingContent()
+    private Content CreateProcessingContent()
     {
         var content = CreateContent();
         content.StartProcessing(_createdAt.AddMinutes(1));

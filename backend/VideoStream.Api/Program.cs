@@ -1,4 +1,5 @@
-using VideoStream.InfraStructure.DependencyInjection;
+using VideoStream.Application.DI;
+using VideoStream.InfraStructure.DI;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +14,7 @@ var connectionString = builder.Configuration.GetConnectionString("VideoStreamDat
     ?? throw new InvalidOperationException("Connection string 'VideoStreamDatabase' not configured.");
 
     builder.Services.AddInfrastructure(connectionString);
+    builder.Services.AddApplication();
 
 var app = builder.Build();
 

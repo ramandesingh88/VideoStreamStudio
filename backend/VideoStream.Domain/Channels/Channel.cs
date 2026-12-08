@@ -1,4 +1,3 @@
-using System;
 using VideoStream.Domain.Common;
 
 namespace VideoStream.Domain.Channels;

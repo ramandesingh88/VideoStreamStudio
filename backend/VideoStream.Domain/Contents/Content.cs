@@ -1,6 +1,6 @@
 using VideoStream.Domain.Common;
 
-namespace VideoStream.Domain.Content;
+namespace VideoStream.Domain.Contents;
 
 public sealed class Content : AuditableEntity
 {

@@ -13,9 +13,15 @@ public abstract class AuditableEntity : Entity
     public void MarkAsUpdated(DateTimeOffset updatedAtUtc)
     {
         if (updatedAtUtc < CreatedAtUtc)
+        throw new ArgumentException(
+            "Updated timestamp cannot be earlier than creation timestamp.",
+            nameof(updatedAtUtc));
+
+        if (UpdatedAtUtc.HasValue &&
+            updatedAtUtc < UpdatedAtUtc.Value)
         {
             throw new ArgumentException(
-                "Updated timestamp cannot be earlier than creation timestamp.",
+                "Updated timestamp cannot be earlier than the previous update timestamp.",
                 nameof(updatedAtUtc));
         }
 
